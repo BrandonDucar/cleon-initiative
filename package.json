@@ -1,0 +1,10 @@
+{
+  "name": "@dreamnet/cleon-initiative",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Cleon Triad (Brother Dawn, Brother Day, Brother Dusk): Radiant/Demerzel harness contracts bridged to Patch-Receipt + Ed25519 independent audit + MemFile handoff.",
+  "scripts": {
+    "test": "node --test test/cleon-triad.test.mjs"
+  }
+}
