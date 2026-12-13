@@ -14,7 +14,7 @@ const privPem = privateKey.export({ type: 'pkcs8', format: 'pem' });
 
 function baseDawn(harness = 'antigravity') {
   return issueBrotherDawnContract({
-    taskId: 'RADIANT-042',
+    taskId: 'TASK-042',
     repoRemote: 'https://github.com/example/service.git',
     baseSha: '4891cf2ce3f1e335025d2f2345ff95ab5218b352',
     harnessProfile: { harness, sandboxLocked: true, hooksPinned: true, permissionMode: 'read-write-scoped' },
@@ -26,7 +26,7 @@ function baseDawn(harness = 'antigravity') {
   });
 }
 
-test('Cleon Triad happy path across claude-code, codex, and antigravity harnesses with Ed25519 + MemFile handoff', () => {
+test('Cleon Triad happy path across claude-code, codex, and antigravity harnesses with Ed25519 + handoff receipt', () => {
   for (const harness of ['claude-code', 'codex', 'antigravity']) {
     const dawn = baseDawn(harness);
     const day = evaluateBrotherDayExecution(dawn, {
@@ -57,11 +57,11 @@ test('Cleon Triad happy path across claude-code, codex, and antigravity harnesse
   }
 });
 
-test('negative: Brother Dawn refuses unapproved Radiant specs or unpinned Demerzel sandboxes', () => {
+test('negative: Brother Dawn refuses unapproved task contracts or unpinned harness sandboxes', () => {
   assert.throws(
     () =>
       issueBrotherDawnContract({
-        taskId: 'RADIANT-043',
+        taskId: 'TASK-043',
         baseSha: 'abc',
         harnessProfile: { harness: 'codex', sandboxLocked: true, hooksPinned: true },
         bounds: { allowed_globs: ['src/*.mjs'], max_files: 2, max_changed_lines: 50 },
@@ -75,7 +75,7 @@ test('negative: Brother Dawn refuses unapproved Radiant specs or unpinned Demerz
   assert.throws(
     () =>
       issueBrotherDawnContract({
-        taskId: 'RADIANT-044',
+        taskId: 'TASK-044',
         baseSha: 'abc',
         harnessProfile: { harness: 'claude-code', sandboxLocked: false, hooksPinned: true },
         bounds: { allowed_globs: ['src/*.mjs'], max_files: 2, max_changed_lines: 50 },

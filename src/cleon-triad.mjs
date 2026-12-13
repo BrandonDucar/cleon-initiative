@@ -1,8 +1,8 @@
 // The Cleon Initiative (Foundation Genetic Dynasty: Brother Dawn · Brother Day · Brother Dusk)
-// Zero-dependency adapter bridging:
-//   Brother Dawn  = Radiant task contract + Demerzel per-harness profile -> patch-receipt.declaration.v1
-//   Brother Day   = Bounded execution diff/test evidence check (cannot self-certify!)
-//   Brother Dusk  = Independent Ed25519 verifier + MemFile lineage receipt (authorityGranted: false)
+// Zero-dependency reference implementation:
+//   Brother Dawn  = Human-approved task contract + per-harness sandbox profile -> patch-receipt.declaration.v1
+//   Brother Day   = Bounded execution diff/test evidence check (cannot self-certify)
+//   Brother Dusk  = Independent Ed25519 verifier + freshness-pinned handoff receipt (authorityGranted: false)
 
 import crypto from 'node:crypto';
 
@@ -32,7 +32,7 @@ function matchesAnyGlob(filePath, globs) {
 
 /**
  * BROTHER DAWN — Intent, Bounds & Harness Lock
- * Converts a Radiant pre-work spec + Demerzel harness profile into a pinned patch-receipt declaration.
+ * Converts a human-approved task contract + harness profile into a pinned patch-receipt declaration.
  */
 export function issueBrotherDawnContract({
   taskId,
